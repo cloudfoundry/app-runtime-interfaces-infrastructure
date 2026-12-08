@@ -23,7 +23,7 @@ echo
 
 
 echo "[4/5] Restore credhub encryption key key and populate new sql users passwords from secretgen"
-( cd ./dr_restore && terragrunt apply --terragrunt-config=credhub_sql_passwords.hcl --terragrunt-source-update )
+( cd ./dr_restore && terragrunt apply --config=credhub_sql_passwords.hcl --terragrunt-source-update )
 echo
 
 
