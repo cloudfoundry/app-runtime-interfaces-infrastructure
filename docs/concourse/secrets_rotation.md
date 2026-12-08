@@ -1,8 +1,23 @@
+# Secrets Rotation (GitHub OAuth App)
+
+If you want to recreate the GitHub OAuth App, or if you want to rotate the client secret, you have to re-upload the credentials to the GCP Secret Manager and restart the "concourse-web" deployment:
+
+1. Store the id and client secret as described in [Create Google Secret](README.md#3-create-github-oauth-app-and-supply-as-a-google-secret)
+2. Change to directory `terragrunt/concourse-wg-ci[-test]/app`
+3. Run the following command to apply the changes:
+```
+terragrunt run apply
+```
+4. Restart the concourse-web deployment to pick up the new secret:
+```
+kubectl rollout restart deployment concourse-web -n concourse
+```
+
 # Secrets Rotation (CloudSQL)
 
 Automated secrets rotation for sql users is available with provided bash script.
 
-## Prerequistes
+## Prerequisites
 Folder for terragrunt with corresponding .hcl file (or alternative invocation via your terraform method)
 
 Required specification for module source in `config.yaml` and `.hcl` file
