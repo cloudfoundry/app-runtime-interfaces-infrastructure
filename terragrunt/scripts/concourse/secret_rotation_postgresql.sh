@@ -6,7 +6,7 @@ if [ ! -s "./config.yaml" ]; then
     exit 1
 fi
 
-tg_secret_rotation_params=( --terragrunt-config=rotate.hcl --terragrunt-source-update --auto-approve)
+tg_secret_rotation_params=( --config=rotate.hcl --terragrunt-source-update --auto-approve)
 
 project="$(yq .project config.yaml)"
 zone="$(yq .zone config.yaml)"
