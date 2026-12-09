@@ -68,17 +68,18 @@ cp ~/.asdf/installs/gcloud/415.0.0/bin/gke-gcloud-auth-plugin ~/.asdf/shims
 
 To set the correct project out of the ones that you have access to (see `gcloud projects list`), run `gcloud config set project 'app-runtime-interfaces-wg'`.
 
-#### 3. Create Github OAuth App and supply as a Google Secret
+#### 3. Create GitHub OAuth App and supply as a Google Secret
 
 This is necessary if you want to be able to authenticate with your GitHub profile.
- 1. Create Github OAuth App
+ 1. Create GitHub OAuth App
 
     Log on to github.com <https://github.com/settings/developers> -> Click "New OAuth App"
 
     As "Homepage URL", enter the Concourse's base URL beginning with **https://**.
 
-    As "Authorization callback URL", enter the Concourse URL followed by `/sky/issuer/`callback` also beginning with **https**://**.
+    As "Redirect URI", enter the Concourse URL followed by `/sky/issuer/callback`, also beginning with **https**://**.
 
+    (Optional) Upload an application logo
 
  2. Create Google Secret
 
@@ -89,7 +90,8 @@ This is necessary if you want to be able to authenticate with your GitHub profil
     cd <folder with config.yaml>
     ../scripts/create-github-oauth-gcp.sh
     ```
- For more information please refer to [gcloud documentation](https://cloud.google.com/secret-manager/docs/creating-and-accessing-secrets).
+For more information please refer to [gcloud documentation](https://cloud.google.com/secret-manager/docs/creating-and-accessing-secrets).
+
 #### 4. Apply terragrunt for the entire stack
 
 The following command needs to be run from within your root directory (containing `config.yaml` file).
