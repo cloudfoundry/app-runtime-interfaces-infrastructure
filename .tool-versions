@@ -6,7 +6,7 @@ kapp 0.66.2
 kubectl 1.35.3
 python 3.15.2
 terraform-lsp 0.0.12
-terragrunt 1.2.3
+terragrunt 1.2.4
 vendir 0.47.0
 yq 4.54.3
 ytt 0.44.1
