@@ -8,10 +8,10 @@ directories:
   path: config/credhub/_ytt_lib/credhub
 - contents:
   - git:
-      commitTitle: fix more request errors (#3528)
-      sha: cb4422c09b737d09776ffb1cee7019a459006285
+      commitTitle: 'build(deps): bump github/codeql-action from 4.39.6 to 4.39.7 (#4250)...'
+      sha: 74232c99875083ac1213f60a0feb0d70a861a4d9
       tags:
-      - v77.35.0
+      - v79.14.0
     path: .
   path: config/uaa/_ytt_lib/uaa
 kind: LockConfig
