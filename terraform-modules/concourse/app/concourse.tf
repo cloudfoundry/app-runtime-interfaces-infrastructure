@@ -41,6 +41,12 @@ data "helm_template" "concourse" {
       value = var.gke_workers_min_memory
     },
     {
+      # Give retiring workers time to finish running builds before they are killed.
+      # GKE respects terminationGracePeriodSeconds for up to one hour during node pool resizes.
+      name  = "worker.terminationGracePeriodSeconds"
+      value = 3600
+    },
+    {
       name  = "web.replicas"
       value = var.gke_default_pool_node_count
     },
